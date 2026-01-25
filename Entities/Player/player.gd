@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var xp_sound_player: AudioStreamPlayer2D = $XPSoundPlayer
+@onready var level_up_sound_player: AudioStreamPlayer2D = $LevelUpSoundPlayer
+@onready var player_damage_sound_player: AudioStreamPlayer2D = $PlayerDamageSoundPlayer
 
 @export var SPEED = 30
 var kills := 0
@@ -36,6 +39,7 @@ func _on_player_died():
 	player_died.emit()
 	
 func _on_player_damaged() -> void:
+	player_damage_sound_player.play()
 	sprite.modulate = Color("860000ff")
 	await get_tree().create_timer(0.25).timeout# await timer timout 0.1 sec
 	sprite.modulate = Color.WHITE
@@ -44,3 +48,12 @@ func _on_player_damaged() -> void:
 func add_kill(amount: int) -> void:
 	kills += amount
 	display_kills.emit(kills)
+
+
+func _on_level_component_xp_changed(_current_xp: Variant, _xp_to_next: Variant) -> void:
+	xp_sound_player.play()
+
+
+func _on_level_component_level_up(_new_level: Variant) -> void:
+	level_up_sound_player.play()
+	

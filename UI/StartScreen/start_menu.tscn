@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://csuetsy6a0aeu"]
+[gd_scene load_steps=8 format=3 uid="uid://csuetsy6a0aeu"]
 
 [ext_resource type="Script" uid="uid://cv4wwhxxf30lt" path="res://UI/StartScreen/start_screen.gd" id="1_5pm38"]
 [ext_resource type="Texture2D" uid="uid://c6xq2bvu3cqta" path="res://Toy Box Assets/Tilesets/tbj2_sprites.png" id="2_0q5hy"]
 [ext_resource type="Shader" uid="uid://e65vspcm5scn" path="res://UI/outline.gdshader" id="2_jvjc7"]
 [ext_resource type="Theme" uid="uid://b56py6kropip6" path="res://UI/theme.tres" id="3_0q5hy"]
+[ext_resource type="AudioStream" uid="uid://bhmsh08rhslv8" path="res://Toy Box Assets/SFX/sfxpack_8.wav" id="5_ywrpf"]
+[ext_resource type="AudioStream" uid="uid://clmklf5i8v21o" path="res://Toy Box Assets/SFX/sfxpack_14.wav" id="6_lhsrc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ywrpf"]
 shader = ExtResource("2_jvjc7")
@@ -102,6 +104,17 @@ layout_mode = 2
 theme = ExtResource("3_0q5hy")
 text = "Quit"
 
+[node name="ButtonHoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ywrpf")
+volume_db = 10.0
+
+[node name="ButtonSelectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_lhsrc")
+volume_db = 10.0
+
+[connection signal="mouse_entered" from="StartMenu/VBoxContainer/PlayButton" to="StartMenu" method="_on_play_button_mouse_entered"]
 [connection signal="pressed" from="StartMenu/VBoxContainer/PlayButton" to="StartMenu" method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="StartMenu/VBoxContainer/InfoButton" to="StartMenu" method="_on_info_button_mouse_entered"]
 [connection signal="pressed" from="StartMenu/VBoxContainer/InfoButton" to="StartMenu" method="_on_info_button_pressed"]
+[connection signal="mouse_entered" from="StartMenu/VBoxContainer/QuitButton" to="StartMenu" method="_on_quit_button_mouse_entered"]
 [connection signal="pressed" from="StartMenu/VBoxContainer/QuitButton" to="StartMenu" method="_on_quit_button_pressed"]

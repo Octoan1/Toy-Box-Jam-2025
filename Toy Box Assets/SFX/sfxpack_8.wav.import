@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhmsh08rhslv8"
+path="res://.godot/imported/sfxpack_8.wav-d6f4325fbf45e0ba61cb89eed0b0515e.sample"
+
+[deps]
+
+source_file="res://Toy Box Assets/SFX/sfxpack_8.wav"
+dest_files=["res://.godot/imported/sfxpack_8.wav-d6f4325fbf45e0ba61cb89eed0b0515e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

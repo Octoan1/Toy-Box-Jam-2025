@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://c4fgfy2i4ib8f"]
+[gd_scene load_steps=19 format=4 uid="uid://c4fgfy2i4ib8f"]
 
 [ext_resource type="PackedScene" uid="uid://2aabi06icyr6" path="res://Entities/Player/player.tscn" id="1_oj8hd"]
 [ext_resource type="Script" uid="uid://57y8nwtgeahl" path="res://Levels/main.gd" id="1_ovrsl"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://8wd3k3kuoxsd" path="res://Entities/Enemies/chicken_spawner.gd" id="12_hilkn"]
 [ext_resource type="PackedScene" uid="uid://dwbcm5g7xrqp2" path="res://Entities/Weapons/Bomb/bomb_weapon.tscn" id="14_3lhg3"]
 [ext_resource type="PackedScene" uid="uid://df7sf4ead3yg2" path="res://Entities/Weapons/GunWeapon/gun_weapon.tscn" id="15_wgfyn"]
+[ext_resource type="AudioStream" uid="uid://r8tnyfhdxg52" path="res://Toy Box Assets/Music/01 Into the Belt.mp3" id="16_5uk0a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwy2l"]
 texture = ExtResource("2_gnif3")
@@ -355,5 +356,10 @@ player = NodePath("..")
 [node name="GunWeapon" parent="Player" instance=ExtResource("15_wgfyn")]
 process_mode = 4
 visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("16_5uk0a")
+autoplay = true
 
 [connection signal="timeout" from="ChickenSpawner" to="ChickenSpawner" method="_on_timeout"]

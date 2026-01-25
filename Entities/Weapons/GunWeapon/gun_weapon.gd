@@ -6,6 +6,10 @@ var level := 0
 @export var amount: int = 1
 @export var bullet_speed: int = 5
 @export var attack_damage: int = 1
+
+@export var fire_rate := 3.0
+@export var pierce = 1
+
 #@export var size: float = 1
 var radius: int = 11
 var guns: Array[Node2D] = []
@@ -46,6 +50,15 @@ func on_upgrade() -> void:
 	
 	if level % 10 == 0:
 		add_gun(1)
+	
+	fire_rate *= 0.9
+	if fire_rate < 0.01:
+		fire_rate = 0.01
+	
+	pierce += 1
+	
+	for gun in guns:
+		gun.change_stats(fire_rate, pierce)
 
 func _enable_weapon() -> void:
 	self.process_mode = Node.PROCESS_MODE_INHERIT

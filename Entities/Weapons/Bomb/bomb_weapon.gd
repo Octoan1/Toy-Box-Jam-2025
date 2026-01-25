@@ -42,7 +42,7 @@ func on_upgrade() -> void:
 	if level % 10 == 0:
 		size += 1
 	
-	spawn_time *= 0.5
+	spawn_time *= 0.8
 	var timer : Timer = get_node("SpawnTimer")
 	timer.wait_time = spawn_time
 

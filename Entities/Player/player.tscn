@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://2aabi06icyr6"]
+[gd_scene load_steps=12 format=3 uid="uid://2aabi06icyr6"]
 
 [ext_resource type="Script" uid="uid://bgecedxyrm8ig" path="res://Entities/Player/player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://bhwx8pq5c1r24" path="res://Scripts/Components/level_component.gd" id="2_4wf4l"]
@@ -6,6 +6,9 @@
 [ext_resource type="Material" uid="uid://cytwdfauwd2h0" path="res://Scripts/outline_mat.tres" id="4_01a4e"]
 [ext_resource type="Script" uid="uid://bykeu84f0bmpx" path="res://Scripts/Components/health_component.gd" id="4_tekja"]
 [ext_resource type="Script" uid="uid://bd0qe8lyhoy2x" path="res://Scripts/Components/hurtbox_component.gd" id="5_5c2io"]
+[ext_resource type="AudioStream" uid="uid://bhmsh08rhslv8" path="res://Toy Box Assets/SFX/sfxpack_8.wav" id="7_01a4e"]
+[ext_resource type="AudioStream" uid="uid://clmklf5i8v21o" path="res://Toy Box Assets/SFX/sfxpack_14.wav" id="8_7a1se"]
+[ext_resource type="AudioStream" uid="uid://b5pnnulade402" path="res://Toy Box Assets/SFX/sfxpack_25.wav" id="8_lub02"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4flbx"]
 radius = 4.0
@@ -49,3 +52,20 @@ metadata/_custom_type_script = "uid://bd0qe8lyhoy2x"
 [node name="HurtboxShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
 shape = SubResource("CircleShape2D_4wf4l")
 debug_color = Color(0.28809366, 0.61801404, 0.37970543, 0.41960785)
+
+[node name="XPSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_01a4e")
+volume_db = 20.0
+
+[node name="PlayerDamageSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("8_lub02")
+volume_db = 10.0
+
+[node name="LevelUpSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("8_7a1se")
+volume_db = 10.0
+
+[connection signal="level_up" from="LevelComponent" to="." method="_on_level_component_level_up"]
+[connection signal="xp_changed" from="LevelComponent" to="." method="_on_level_component_xp_changed"]
