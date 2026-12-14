@@ -42,7 +42,7 @@ folder_colors={
 "res://Scripts/": "gray",
 "res://Scripts/Components/": "gray",
 "res://Toy Box Assets/": "purple",
-"res://UI/": "green"
+"res://UI/": "teal"
 }
 
 [input]

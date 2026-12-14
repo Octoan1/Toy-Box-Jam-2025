@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export var player: CharacterBody2D
 @export var can_follow: bool = true
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component: HealthComponent = $HealthComponent
 
 func _ready() -> void:

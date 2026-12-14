@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var xp_sound_player: AudioStreamPlayer2D = $XPSoundPlayer
 @onready var level_up_sound_player: AudioStreamPlayer2D = $LevelUpSoundPlayer
@@ -29,9 +29,19 @@ func _physics_process(_delta: float) -> void:
 
 	# handle animation	
 	if direction.x < 0:
-		self.sprite.flip_h = true
+		if velocity: sprite.play("walk_left")
+		else: sprite.play("idle_left")
 	elif direction.x > 0:
-		self.sprite.flip_h = false
+		if velocity: sprite.play("walk_right")
+		else: sprite.play("idle_right")
+	elif direction.y > 0:
+		if velocity: sprite.play("walk_down")
+		else: sprite.play("idle_down")
+	elif direction.y < 0:
+		if velocity: sprite.play("walk_up")
+		else: sprite.play("idle_up")
+	else: 
+		sprite.play("idle_down")
 
 func _on_player_died():
 	print("Player died")

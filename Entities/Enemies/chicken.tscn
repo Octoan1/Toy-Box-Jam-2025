@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://6yrq3iu3gky3"]
+[gd_scene format=3 uid="uid://6yrq3iu3gky3"]
 
 [ext_resource type="Texture2D" uid="uid://cba05f7vl3d3w" path="res://Toy Box Assets/Tilesets/tbj2_sprites_transparent_padding.png" id="1_0h8xp"]
 [ext_resource type="Script" uid="uid://cdww24egi4e5q" path="res://Entities/Enemies/chicken.gd" id="1_v8ddq"]
@@ -12,6 +12,78 @@ shader = ExtResource("3_774of")
 shader_parameter/line_color = Color(0.19489288, 1.8500258e-07, 3.6098065e-08, 1)
 shader_parameter/line_thickness = 1.0
 
+[sub_resource type="Shader" id="Shader_774of"]
+code = "shader_type canvas_item;
+
+uniform vec4 line_color : source_color = vec4(1.0);
+uniform float line_thickness : hint_range(0, 10) = 1.0;
+varying vec4 modulate_color;
+
+
+const vec2 OFFSETS[8] = {
+	vec2(-1, -1), vec2(-1, 0), vec2(-1, 1), vec2(0, -1), vec2(0, 1),
+	vec2(1, -1), vec2(1, 0), vec2(1, 1)
+};
+
+void vertex() {
+	modulate_color = COLOR;
+}
+
+void fragment() {
+	vec2 size = TEXTURE_PIXEL_SIZE * line_thickness;
+	float outline = 0.0;
+
+	for (int i = 0; i < OFFSETS.length(); i++) {
+		outline += texture(TEXTURE, UV + size * OFFSETS[i]).a;
+	}
+	outline = min(outline, 1.0);
+
+	vec4 color = texture(TEXTURE, UV); // multiply by the color to add modulate
+	color *= modulate_color;
+
+	// Blend sprite and outline
+	vec4 final_color = mix(color, line_color, outline - color.a);
+
+	COLOR = final_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0aak7"]
+shader = SubResource("Shader_774of")
+shader_parameter/line_color = Color(0.49411765, 0.14509805, 0.3254902, 1)
+shader_parameter/line_thickness = 1.0000000475
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_774of"]
+atlas = ExtResource("1_0h8xp")
+region = Rect2(30, 140, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wchp"]
+atlas = ExtResource("1_0h8xp")
+region = Rect2(40, 140, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0aak7"]
+atlas = ExtResource("1_0h8xp")
+region = Rect2(50, 140, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_774of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wchp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_774of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0aak7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_3f6lr"]
 radius = 4.0
 
@@ -21,27 +93,34 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_3wchp"]
 radius = 5.0
 
-[node name="Chicken" type="CharacterBody2D" groups=["enemies"]]
+[node name="Chicken" type="CharacterBody2D" unique_id=1576883422 groups=["enemies"]]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_v8ddq")
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=107708336]
 script = ExtResource("4_f1p20")
 MAX_HEALTH = 3
 metadata/_custom_type_script = "uid://bykeu84f0bmpx"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034592320]
+visible = false
 material = SubResource("ShaderMaterial_3wchp")
 texture = ExtResource("1_0h8xp")
 region_enabled = true
 region_rect = Rect2(30, 140, 10, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=793159717]
+material = SubResource("ShaderMaterial_0aak7")
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.49304554
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563497251]
 visible = false
 shape = SubResource("CircleShape2D_3f6lr")
 
-[node name="HurtboxComponent" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1106115699 node_paths=PackedStringArray("health_component")]
 visible = false
 collision_layer = 32
 collision_mask = 8
@@ -49,18 +128,18 @@ script = ExtResource("5_f1p20")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bd0qe8lyhoy2x"
 
-[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxComponent"]
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxComponent" unique_id=36273708]
 shape = SubResource("CircleShape2D_774of")
 debug_color = Color(0.5176471, 1, 0.5294118, 0.41960785)
 
-[node name="HitboxComponent" type="Area2D" parent="."]
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=432293880]
 visible = false
 collision_layer = 16
 collision_mask = 64
 script = ExtResource("5_774of")
 metadata/_custom_type_script = "uid://3pairqmke32u"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=156402750]
 shape = SubResource("CircleShape2D_3wchp")
 debug_color = Color(0.69411767, 0, 0, 0.41960785)
 
